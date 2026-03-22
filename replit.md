@@ -21,7 +21,13 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ```text
 artifacts-monorepo/
 ├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
+│   ├── api-server/         # Express API server
+│   └── spds-editor/        # СПДС Редактор — React + Vite frontend
+│       └── src/components/document/  # Document rendering components
+│           ├── constants.ts          # All GOST dimensions in mm
+│           ├── PageRenderer.tsx      # A4 page with frame, stamp, column
+│           ├── BottomStamp.tsx       # SVG bottom stamp (ГОСТ 2.104)
+│           └── LeftColumn.tsx        # SVG left column (registration fields)
 ├── lib/                    # Shared libraries
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "СПДС Редактор"
+version = "1.0.0"
+id = "artifacts/spds-editor"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18182
+
+[services.development]
+run = "pnpm --filter @workspace/spds-editor run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/spds-editor", "run", "build" ]
+publicDir = "artifacts/spds-editor/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18182"
+BASE_PATH = "/"
